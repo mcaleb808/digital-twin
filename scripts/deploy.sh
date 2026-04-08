@@ -3,6 +3,7 @@ set -e
 
 ENVIRONMENT=${1:-dev}          # dev | test | prod
 PROJECT_NAME=${2:-twin}
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo "🚀 Deploying ${PROJECT_NAME} to ${ENVIRONMENT}..."
 
@@ -18,7 +19,7 @@ AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 AWS_REGION=${AWS_REGION:-${DEFAULT_AWS_REGION:-eu-west-1}}
 
 echo "🔧 Ensuring Terraform backend resources exist..."
-bash "$(dirname "$0")/bootstrap.sh"
+bash "$SCRIPT_DIR/bootstrap.sh"
 
 terraform init -input=false \
   -backend-config="bucket=twin-terraform-state-${AWS_ACCOUNT_ID}" \

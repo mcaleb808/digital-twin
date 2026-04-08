@@ -12,6 +12,7 @@ fi
 
 ENVIRONMENT=$1
 PROJECT_NAME=${2:-twin}
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo "🗑️ Preparing to destroy ${PROJECT_NAME}-${ENVIRONMENT} infrastructure..."
 
@@ -24,7 +25,7 @@ AWS_REGION=${AWS_REGION:-${DEFAULT_AWS_REGION:-eu-west-1}}
 
 # Ensure Terraform backend resources exist
 echo "🔧 Ensuring Terraform backend resources exist..."
-bash "$(dirname "$0")/bootstrap.sh"
+bash "$SCRIPT_DIR/bootstrap.sh"
 
 # Initialize terraform with S3 backend
 echo "🔧 Initializing Terraform with S3 backend..."
