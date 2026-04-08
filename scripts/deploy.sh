@@ -11,11 +11,15 @@ cd "$(dirname "$0")/.."        # project root
 echo "📦 Building Lambda package..."
 (cd backend && uv run deploy.py)
 
-# 2. Terraform workspace & apply
+# 2. Bootstrap Terraform backend & apply
 cd terraform
 
 AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 AWS_REGION=${AWS_REGION:-${DEFAULT_AWS_REGION:-eu-west-1}}
+
+echo "🔧 Ensuring Terraform backend resources exist..."
+bash "$(dirname "$0")/bootstrap.sh"
+
 terraform init -input=false \
   -backend-config="bucket=twin-terraform-state-${AWS_ACCOUNT_ID}" \
   -backend-config="key=${ENVIRONMENT}/terraform.tfstate" \
